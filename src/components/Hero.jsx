@@ -52,15 +52,16 @@ export default function Hero() {
             <ArrowRight className="w-4 h-4" />
           </a>
 
-          {/* Secondary Download Resume */}
+          {/* Secondary View / Download Resume */}
           <a
             href={profile.resumeUrl}
-            download="Kush_Gupta_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-600 transition-colors shadow-xs"
-            title="Download authentic Kush_Gupta_Resume.pdf"
+            title="View / Download latest Resume PDF from Google Drive"
           >
             <Download className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-            <span>Download Resume</span>
+            <span>Resume (PDF)</span>
           </a>
 
           {/* Quick Copy Email Pill */}
@@ -92,7 +93,7 @@ export default function Hero() {
 
             if (metric.liveKey === 'rating') {
               displayVal = stats.leetcode.rating;
-              displayDetail = `Knight Tier (Top ${stats.leetcode.topPercentage} Global)`;
+              displayDetail = `${stats.leetcode.badge || 'Knight'} Tier (Top ${stats.leetcode.topPercentage} Global)`;
               isMetricLive = isLive;
             } else if (metric.liveKey === 'solved') {
               displayVal = `${stats.leetcode.totalSolved}+`;

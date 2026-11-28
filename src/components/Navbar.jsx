@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FileText, Download, Moon, Sun, Menu, X, ArrowUpRight } from 'lucide-react';
+import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export default function Navbar({ darkMode, setDarkMode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -52,12 +53,13 @@ export default function Navbar({ darkMode, setDarkMode }) {
             {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          {/* Direct Resume Download */}
+          {/* Direct Resume Link (Google Drive) */}
           <a
-            href="Kush_Gupta_Resume.pdf"
-            download="Kush_Gupta_Resume.pdf"
+            href={PORTFOLIO_DATA.profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-slate-400 dark:hover:border-slate-500 hover:bg-white dark:hover:bg-slate-900 transition-all shadow-xs"
-            title="Download official LaTeX resume PDF"
+            title="View / Download latest Resume PDF from Google Drive"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Resume</span>
@@ -111,12 +113,13 @@ export default function Navbar({ darkMode, setDarkMode }) {
 
           <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
             <a
-              href="Kush_Gupta_Resume.pdf"
-              download="Kush_Gupta_Resume.pdf"
+              href={PORTFOLIO_DATA.profile.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:bg-white dark:hover:bg-slate-900 transition-colors"
             >
               <Download className="w-4 h-4" />
-              <span>Download Resume (PDF)</span>
+              <span>View / Download Resume (PDF)</span>
             </a>
             <a
               href="#contact"

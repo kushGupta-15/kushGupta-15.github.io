@@ -51,7 +51,8 @@ export default function Footer() {
           </a>
           <a
             href={profile.resumeUrl}
-            download="Kush_Gupta_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="hover:text-slate-900 dark:hover:text-white transition-colors inline-flex items-center gap-1 font-medium"
           >
             <Download className="w-3 h-3" />

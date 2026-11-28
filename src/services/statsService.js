@@ -1,8 +1,8 @@
 // Dynamic Live Statistics Service (LeetCode & GitHub)
 // Automatically fetches live ratings, problem counts, and rankings with localStorage caching.
 
-const CACHE_KEY = 'kg_portfolio_live_stats_v1';
-const CACHE_TTL_MS = 1000 * 60 * 30; // 30 minutes cache validity
+const CACHE_KEY = 'kg_portfolio_live_stats_v2';
+const CACHE_TTL_MS = 1000 * 60 * 15; // 15 minutes cache validity
 
 export const DEFAULT_STATS = {
   leetcode: {
@@ -30,7 +30,7 @@ export const DEFAULT_STATS = {
 };
 
 // Helper for fetch with timeout
-async function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
+async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -45,23 +45,33 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
 
 // 1. Fetch LeetCode Contest Stats (Rating, Badge, Top %, Global Ranking)
 async function fetchLeetCodeContest(username) {
-  try {
-    const res = await fetchWithTimeout(`https://alfa-leetcode-api.onrender.com/${username}/contest`);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    if (data && data.contestRating) {
-      return {
-        rating: Math.round(data.contestRating),
-        exactRating: Number(data.contestRating.toFixed(1)),
-        badge: data.contestBadges?.name || 'Knight',
-        topPercentage: data.contestTopPercentage ? `${data.contestTopPercentage.toFixed(1)}%` : '3.1%',
-        globalRanking: data.contestGlobalRanking || 27000,
-        contestsAttended: data.contestAttend || 21,
-        isLive: true,
-      };
+  const endpoints = [
+    `https://alfa-leetcode-api.onrender.com/${username}/contest`,
+    `https://alfa-leetcode-api.onrender.com/userContestRankingInfo/${username}`,
+  ];
+
+  for (const url of endpoints) {
+    try {
+      const res = await fetchWithTimeout(url, {}, 12000);
+      if (!res.ok) continue;
+      const raw = await res.json();
+      const data = raw?.data?.userContestRanking ? raw.data.userContestRanking : raw;
+      const rating = data?.contestRating ?? data?.rating;
+      if (typeof rating === 'number' && rating > 0) {
+        const topPct = data.contestTopPercentage ?? data.topPercentage;
+        return {
+          rating: Math.round(rating),
+          exactRating: Number(rating.toFixed(1)),
+          badge: data.contestBadges?.name || data.badge?.name || DEFAULT_STATS.leetcode.badge,
+          topPercentage: typeof topPct === 'number' ? `${topPct.toFixed(1)}%` : DEFAULT_STATS.leetcode.topPercentage,
+          globalRanking: data.contestGlobalRanking ?? data.globalRanking ?? DEFAULT_STATS.leetcode.globalRanking,
+          contestsAttended: data.contestAttend ?? data.attendedContestsCount ?? DEFAULT_STATS.leetcode.contestsAttended,
+          isLive: true,
+        };
+      }
+    } catch (err) {
+      console.warn(`[StatsService] LeetCode contest fetch fallback (${url}):`, err.message);
     }
-  } catch (err) {
-    console.warn('[StatsService] LeetCode contest fetch fallback:', err.message);
   }
   return null;
 }
@@ -70,7 +80,7 @@ async function fetchLeetCodeContest(username) {
 async function fetchLeetCodeSolved(username) {
   // Try Faisal Shohag Vercel API first (fast edge server)
   try {
-    const res = await fetchWithTimeout(`https://leetcode-api-faisalshohag.vercel.app/${username}`);
+    const res = await fetchWithTimeout(`https://leetcode-api-faisalshohag.vercel.app/${username}`, {}, 8000);
     if (res.ok) {
       const data = await res.json();
       if (data && typeof data.totalSolved === 'number' && data.totalSolved > 0) {
@@ -90,7 +100,7 @@ async function fetchLeetCodeSolved(username) {
 
   // Fallback to Alfa userProfile endpoint
   try {
-    const res = await fetchWithTimeout(`https://alfa-leetcode-api.onrender.com/userProfile/${username}`);
+    const res = await fetchWithTimeout(`https://alfa-leetcode-api.onrender.com/userProfile/${username}`, {}, 12000);
     if (res.ok) {
       const data = await res.json();
       if (data && typeof data.totalSolved === 'number' && data.totalSolved > 0) {

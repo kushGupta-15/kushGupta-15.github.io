@@ -38,7 +38,7 @@ export default function Contact() {
       name: 'LeetCode', 
       href: profile.leetcode, 
       icon: LeetCodeIcon, 
-      username: `Knight (${stats.leetcode.rating})`,
+      username: `${stats.leetcode.badge || 'Knight'} (${stats.leetcode.rating})`,
       isLive: isLive,
     },
     { name: 'FIDE Chess', href: profile.fide, icon: ExternalLink, username: 'ID: 25129937' },

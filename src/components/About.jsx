@@ -25,7 +25,7 @@ export default function About() {
     },
     {
       title: "Algorithms & Competitive Edge",
-      desc: `Knight on LeetCode (${stats.leetcode.rating} contest rating) with ${stats.leetcode.totalSolved}+ solved challenges; FIDE-rated chess player and captain of the IIIT Una chess team.`,
+      desc: `${stats.leetcode.badge || 'Knight'} on LeetCode (${stats.leetcode.rating} contest rating) with ${stats.leetcode.totalSolved}+ solved challenges; FIDE-rated chess player and captain of the IIIT Una chess team.`,
       icon: Award,
     },
   ];
@@ -90,7 +90,7 @@ export default function About() {
                     )}
                   </div>
                   <div className="text-slate-500 dark:text-slate-400">
-                    Knight on LeetCode (Rating {stats.leetcode.rating}) • Top {stats.leetcode.topPercentage}
+                    {stats.leetcode.badge || 'Knight'} on LeetCode (Rating {stats.leetcode.rating}) • Top {stats.leetcode.topPercentage}
                   </div>
                 </div>
               </div>
