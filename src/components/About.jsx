@@ -1,9 +1,11 @@
 import React from 'react';
 import { Code2, Server, Cpu, Award, MapPin, GraduationCap } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { useLiveStats } from '../context/StatsContext';
 
 export default function About() {
   const { profile } = PORTFOLIO_DATA;
+  const { stats, isLive } = useLiveStats();
 
   const coreFocus = [
     {
@@ -23,7 +25,7 @@ export default function About() {
     },
     {
       title: "Algorithms & Competitive Edge",
-      desc: "Knight on LeetCode (1861 contest rating) with 750+ solved challenges; FIDE-rated chess player and captain of the IIIT Una chess team.",
+      desc: `Knight on LeetCode (${stats.leetcode.rating} contest rating) with ${stats.leetcode.totalSolved}+ solved challenges; FIDE-rated chess player and captain of the IIIT Una chess team.`,
       icon: Award,
     },
   ];
@@ -78,8 +80,18 @@ export default function About() {
               <div className="flex items-start gap-2.5">
                 <Award className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-semibold text-slate-900 dark:text-white">Competitive Rank</div>
-                  <div className="text-slate-500 dark:text-slate-400">Knight on LeetCode (Rating 1861)</div>
+                  <div className="flex items-center gap-1.5 font-semibold text-slate-900 dark:text-white">
+                    <span>Competitive Rank</span>
+                    {isLive && (
+                      <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                        Live
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-slate-500 dark:text-slate-400">
+                    Knight on LeetCode (Rating {stats.leetcode.rating}) • Top {stats.leetcode.topPercentage}
+                  </div>
                 </div>
               </div>
             </div>

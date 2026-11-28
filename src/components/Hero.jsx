@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { ArrowRight, Download, Check, Copy, ExternalLink, MapPin } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { useLiveStats } from '../context/StatsContext';
 
 export default function Hero() {
   const { profile } = PORTFOLIO_DATA;
+  const { stats, isLive } = useLiveStats();
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
@@ -11,6 +13,10 @@ export default function Hero() {
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
+
+  const dynamicBio = profile.bio
+    .replace('1971', stats.leetcode.rating)
+    .replace('800+', `${stats.leetcode.totalSolved}+`);
 
   return (
     <section id="hero" className="py-20 md:py-28 border-b border-slate-200 dark:border-slate-800/80 transition-colors">
@@ -31,7 +37,7 @@ export default function Hero() {
             {profile.role}
           </p>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
-            {profile.bio}
+            {dynamicBio}
           </p>
         </div>
 
@@ -79,19 +85,46 @@ export default function Hero() {
 
         {/* Key Metrics / Credibility Indicators */}
         <div className="pt-8 border-t border-slate-200 dark:border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-6">
-          {profile.metrics.map((metric, idx) => (
-            <div key={idx} className="space-y-1">
-              <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                {metric.value}
+          {profile.metrics.map((metric, idx) => {
+            let displayVal = metric.value;
+            let displayDetail = metric.detail;
+            let isMetricLive = false;
+
+            if (metric.liveKey === 'rating') {
+              displayVal = stats.leetcode.rating;
+              displayDetail = `Knight Tier (Top ${stats.leetcode.topPercentage} Global)`;
+              isMetricLive = isLive;
+            } else if (metric.liveKey === 'solved') {
+              displayVal = `${stats.leetcode.totalSolved}+`;
+              displayDetail = `LeetCode (${stats.leetcode.easySolved}E • ${stats.leetcode.mediumSolved}M • ${stats.leetcode.hardSolved}H)`;
+              isMetricLive = isLive;
+            }
+
+            return (
+              <div key={idx} className="space-y-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    {displayVal}
+                  </span>
+                  {isMetricLive && (
+                    <span
+                      className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+                      title="Live synced from LeetCode"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      Live
+                    </span>
+                  )}
+                </div>
+                <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  {metric.label}
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  {displayDetail}
+                </div>
               </div>
-              <div className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-                {metric.label}
-              </div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                {metric.detail}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>

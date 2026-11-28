@@ -1,9 +1,11 @@
 import React from 'react';
 import { GraduationCap, Award, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { useLiveStats } from '../context/StatsContext';
 
 export default function Experience() {
   const { education, achievements } = PORTFOLIO_DATA;
+  const { stats, isLive } = useLiveStats();
 
   return (
     <section id="experience" className="py-20 border-b border-slate-200 dark:border-slate-800/80 transition-colors">
@@ -76,28 +78,55 @@ export default function Experience() {
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {achievements.map((item, idx) => (
-              <div
-                key={idx}
-                className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-3 flex flex-col justify-between"
-              >
-                <div className="space-y-2">
-                  <div className="inline-flex px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-200/50 dark:border-indigo-800/50">
-                    {item.badge}
-                  </div>
-                  <h4 className="font-bold text-sm text-slate-900 dark:text-white leading-snug">
-                    {item.title}
-                  </h4>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
+            {achievements.map((item, idx) => {
+              let title = item.title;
+              let metric = item.metric;
+              let description = item.description;
+              let badge = item.badge;
+              let isAchievementLive = false;
 
-                <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
-                  {item.metric}
+              if (item.liveKey === 'leetcode') {
+                title = `${stats.leetcode.totalSolved}+ DSA Problems Solved & Knight on LeetCode`;
+                metric = `Rating: ${stats.leetcode.rating} • Top ${stats.leetcode.topPercentage}`;
+                description = `Solved over ${stats.leetcode.totalSolved} algorithmic challenges across LeetCode (${stats.leetcode.easySolved} Easy, ${stats.leetcode.mediumSolved} Medium, ${stats.leetcode.hardSolved} Hard). Reached Knight rank on LeetCode in the top ${stats.leetcode.topPercentage} of global contest participants.`;
+                badge = `Knight (${stats.leetcode.rating})`;
+                isAchievementLive = isLive;
+              }
+
+              return (
+                <div
+                  key={idx}
+                  className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-3 flex flex-col justify-between"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-1.5">
+                      <div className="inline-flex px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-200/50 dark:border-indigo-800/50">
+                        {badge}
+                      </div>
+                      {isAchievementLive && (
+                        <span
+                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+                          title="Live synced from LeetCode"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          Live
+                        </span>
+                      )}
+                    </div>
+                    <h4 className="font-bold text-sm text-slate-900 dark:text-white leading-snug">
+                      {title}
+                    </h4>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                      {description}
+                    </p>
+                  </div>
+
+                  <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+                    {metric}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

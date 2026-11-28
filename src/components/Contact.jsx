@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Copy, Check, Send, ExternalLink } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, LeetCodeIcon } from './Icons';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { useLiveStats } from '../context/StatsContext';
 
 export default function Contact() {
   const { profile } = PORTFOLIO_DATA;
+  const { stats, isLive } = useLiveStats();
   const [copied, setCopied] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
@@ -25,9 +27,20 @@ export default function Contact() {
   };
 
   const socials = [
-    { name: 'GitHub', href: profile.github, icon: GithubIcon, username: '@kushGupta-15' },
+    { 
+      name: 'GitHub', 
+      href: profile.github, 
+      icon: GithubIcon, 
+      username: stats.github.isLive ? `@kushGupta-15 (${stats.github.publicRepos} repos)` : '@kushGupta-15' 
+    },
     { name: 'LinkedIn', href: profile.linkedin, icon: LinkedinIcon, username: 'Kush Gupta' },
-    { name: 'LeetCode', href: profile.leetcode, icon: LeetCodeIcon, username: 'Knight (1861)' },
+    { 
+      name: 'LeetCode', 
+      href: profile.leetcode, 
+      icon: LeetCodeIcon, 
+      username: `Knight (${stats.leetcode.rating})`,
+      isLive: isLive,
+    },
     { name: 'FIDE Chess', href: profile.fide, icon: ExternalLink, username: 'ID: 25129937' },
   ];
 
@@ -105,7 +118,15 @@ export default function Contact() {
                   >
                     <div className="flex items-center justify-between">
                       <Icon className="w-4 h-4 text-slate-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" />
-                      <ExternalLink className="w-3 h-3 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className="flex items-center gap-1.5">
+                        {s.isLive && (
+                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                            <span className="w-1 h-1 rounded-full bg-emerald-500 animate-pulse" />
+                            Live
+                          </span>
+                        )}
+                        <ExternalLink className="w-3 h-3 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                      </div>
                     </div>
                     <div className="text-xs font-semibold text-slate-900 dark:text-white">
                       {s.name}

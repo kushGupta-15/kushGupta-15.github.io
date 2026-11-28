@@ -5,7 +5,7 @@ export const PORTFOLIO_DATA = {
     name: "Kush Gupta",
     role: "Full Stack Software Engineer",
     headline: "Building resilient distributed systems, real-time architectures, and applied AI applications.",
-    bio: "Computer Science undergraduate at IIIT Una with deep hands-on expertise engineering high-performance full-stack web applications, real-time collaboration engines, and production AI integrations. Strong algorithmic foundation with 750+ DSA problems solved and Knight rank on LeetCode (Rating 1861).",
+    bio: "Computer Science undergraduate at IIIT Una with deep hands-on expertise engineering high-performance full-stack web applications, real-time collaboration engines, and production AI integrations. Strong algorithmic foundation with 800+ DSA problems solved and Knight rank on LeetCode (Rating 1971).",
     location: "Gurugram, Haryana, India",
     university: "Indian Institute of Information Technology, Una (IIIT Una)",
     degree: "B.Tech in Computer Science and Engineering",
@@ -21,8 +21,8 @@ export const PORTFOLIO_DATA = {
     fideId: "25129937",
     status: "Seeking Software Development Roles • Open to Opportunities",
     metrics: [
-      { label: "LeetCode Rating", value: "1861", detail: "Knight Tier (Top 5% Global)" },
-      { label: "DSA Problems", value: "750+", detail: "LeetCode & GeeksforGeeks" },
+      { label: "LeetCode Rating", value: "1971", detail: "Knight Tier (Top 3.1% Global)", liveKey: "rating" },
+      { label: "DSA Problems", value: "800+", detail: "LeetCode (794) & GFG", liveKey: "solved" },
       { label: "B.Tech CGPA", value: "7.60", detail: "IIIT Una (Computer Science)" },
       { label: "FIDE Rating ID", value: "25129937", detail: "Inter-IIIT Chess Captain" },
     ],
@@ -290,10 +290,11 @@ export const PORTFOLIO_DATA = {
 
   achievements: [
     {
-      title: "750+ DSA Problems Solved & Knight on LeetCode",
-      metric: "Rating: 1861",
-      description: "Solved over 750 algorithmic challenges across LeetCode, GeeksforGeeks, and CodeStudio. Reached Knight badge on LeetCode ranking in the top 5% of global contest participants.",
-      badge: "Knight (1861)",
+      title: "800+ DSA Problems Solved & Knight on LeetCode",
+      metric: "Rating: 1971",
+      description: "Solved over 800 algorithmic challenges across LeetCode (794 solved), GeeksforGeeks, and CodeStudio. Reached Knight badge on LeetCode ranking in the top 3.1% of global contest participants.",
+      badge: "Knight (1971)",
+      liveKey: "leetcode",
     },
     {
       title: "Dynamic Programming Camp Graduate",
