@@ -139,7 +139,7 @@ export const PORTFOLIO_DATA = {
       date: "Apr. 2025 – June 2025",
       featured: true,
       github: "https://github.com/kushGupta-15/Streamify",
-      demo: "https://streamify-1-b9vp.onrender.com/",
+      demo: "https://streamify-4-w4a8.onrender.com/",
       tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Google Gemini API", "Stream SDK", "WebRTC", "Cloudinary", "Vitest", "Tailwind CSS"],
       summary: "Full-stack language exchange platform connecting global peers through a reciprocal compatibility algorithm, Google Gemini 3.8 Flash bi-directional translation, low-latency video calling, and Cloudinary media processing.",
       highlights: [
