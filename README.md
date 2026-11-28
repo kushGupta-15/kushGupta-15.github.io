@@ -1,6 +1,6 @@
 # Kush Gupta — Minimalist Developer Portfolio ⚡
 
-A modern, restrained, and enterprise-grade developer portfolio website for **Kush Gupta** — Full Stack Software Engineer and Computer Science undergraduate at **IIIT Una** (Knight on LeetCode with 1861 Contest Rating, 750+ DSA Problems Solved, and FIDE-Rated Chess Player).
+A modern, restrained, and enterprise-grade developer portfolio website for **Kush Gupta** — Full Stack Software Engineer and Computer Science undergraduate at **IIIT Una** (Knight on LeetCode with 1971 Contest Rating, 800+ DSA Problems Solved, and FIDE-Rated Chess Player).
 
 Built using **React, Vite, and Tailwind CSS**, adhering strictly to the **60-30-10 design system** with clean typography, precise whitespace, and high readability.
 

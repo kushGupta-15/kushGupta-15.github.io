@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Download, Check, Copy, ExternalLink, MapPin } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { CountUp } from './Motion';
 import { useLiveStats } from '../context/StatsContext';
 
 export default function Hero() {
@@ -18,10 +19,24 @@ export default function Hero() {
     .replace('1971', stats.leetcode.rating)
     .replace('800+', `${stats.leetcode.totalSolved}+`);
 
+  // Wrap highlighted phrases of the headline in the accent colour.
+  const highlightRe = new RegExp(`(${profile.headlineHighlights.join('|')})`, 'g');
+  const headlineParts = profile.headline.split(highlightRe);
+
   return (
-    <section id="hero" className="py-20 md:py-28 border-b border-slate-200 dark:border-slate-800/80 transition-colors">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        
+    <section id="hero" className="relative overflow-hidden py-20 md:py-28 border-b border-slate-200 dark:border-slate-800/80 transition-colors">
+      {/* Background: faint grid fading out + warm glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(100,116,139,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(100,116,139,0.12)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black_30%,transparent_100%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[28rem] w-[48rem] rounded-full bg-accent-500/15 dark:bg-accent-500/10 blur-3xl"
+      />
+
+      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
         {/* Availability Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -29,14 +44,20 @@ export default function Hero() {
         </div>
 
         {/* Main Header / Title */}
-        <div className="space-y-4">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
-            Kush Gupta
-          </h1>
-          <p className="text-xl sm:text-2xl font-medium text-slate-700 dark:text-slate-300">
-            {profile.role}
+        <div className="space-y-5">
+          <p className="font-mono text-sm text-slate-600 dark:text-slate-400">
+            Hi, I'm <span className="font-semibold text-slate-900 dark:text-white">{profile.name}</span> · {profile.role}
           </p>
-          <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.02]">
+            {headlineParts.map((part, i) =>
+              profile.headlineHighlights.includes(part) ? (
+                <span key={i} className="whitespace-nowrap text-accent-600 dark:text-accent-400">{part}</span>
+              ) : (
+                <React.Fragment key={i}>{part}</React.Fragment>
+              )
+            )}
+          </h1>
+          <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
             {dynamicBio}
           </p>
         </div>
@@ -46,10 +67,10 @@ export default function Hero() {
           {/* Primary View Projects */}
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-indigo-500 dark:hover:text-white transition-all shadow-xs"
+            className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-accent-600 text-white hover:bg-accent-700 dark:bg-accent-500 dark:text-slate-950 dark:hover:bg-accent-400 transition-colors shadow-xs"
           >
             <span>View Projects</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
           </a>
 
           {/* Secondary View / Download Resume */}
@@ -104,8 +125,8 @@ export default function Hero() {
             return (
               <div key={idx} className="space-y-1">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                    {displayVal}
+                  <span className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+                    <CountUp value={displayVal} />
                   </span>
                   {isMetricLive && (
                     <span

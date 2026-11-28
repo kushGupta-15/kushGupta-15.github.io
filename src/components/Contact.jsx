@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Copy, Check, Send, ExternalLink } from 'lucide-react';
+import { Mail, MapPin, Copy, Check, Send, ExternalLink } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, LeetCodeIcon } from './Icons';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { useLiveStats } from '../context/StatsContext';
@@ -9,7 +9,9 @@ export default function Contact() {
   const { stats, isLive } = useLiveStats();
   const [copied, setCopied] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
+  // idle | sending | sent | error | mailto
+  const [status, setStatus] = useState('idle');
+  const canSendDirectly = Boolean(profile.contactFormKey);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(profile.email);
@@ -17,27 +19,56 @@ export default function Contact() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const openMailClient = () => {
     const mailtoUrl = `mailto:${profile.email}?subject=Portfolio Inquiry from ${encodeURIComponent(
       formState.name
     )}&body=${encodeURIComponent(formState.message + '\n\nFrom: ' + formState.email)}`;
     window.location.href = mailtoUrl;
-    setSubmitted(true);
+    setStatus('mailto');
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!canSendDirectly) {
+      openMailClient();
+      return;
+    }
+
+    setStatus('sending');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: profile.contactFormKey,
+          subject: `Portfolio inquiry from ${formState.name}`,
+          from_name: formState.name,
+          name: formState.name,
+          email: formState.email,
+          message: formState.message,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || 'Request failed');
+      setStatus('sent');
+      setFormState({ name: '', email: '', message: '' });
+    } catch {
+      setStatus('error');
+    }
   };
 
   const socials = [
-    { 
-      name: 'GitHub', 
-      href: profile.github, 
-      icon: GithubIcon, 
-      username: stats.github.isLive ? `@kushGupta-15 (${stats.github.publicRepos} repos)` : '@kushGupta-15' 
+    {
+      name: 'GitHub',
+      href: profile.github,
+      icon: GithubIcon,
+      username: stats.github.isLive ? `@kushGupta-15 (${stats.github.publicRepos} repos)` : '@kushGupta-15'
     },
     { name: 'LinkedIn', href: profile.linkedin, icon: LinkedinIcon, username: 'Kush Gupta' },
-    { 
-      name: 'LeetCode', 
-      href: profile.leetcode, 
-      icon: LeetCodeIcon, 
+    {
+      name: 'LeetCode',
+      href: profile.leetcode,
+      icon: LeetCodeIcon,
       username: `${stats.leetcode.badge || 'Knight'} (${stats.leetcode.rating})`,
       isLive: isLive,
     },
@@ -47,13 +78,13 @@ export default function Contact() {
   return (
     <section id="contact" className="py-20 transition-colors">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
+
         {/* Section Header */}
         <div className="space-y-2">
-          <h2 className="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">
+          <h2 className="font-mono text-xs font-semibold tracking-widest text-accent-600 dark:text-accent-400 uppercase">
             Contact
           </h2>
-          <p className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+          <p className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
             Let's Start a Conversation
           </p>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl">
@@ -62,17 +93,17 @@ export default function Contact() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-          
+
           {/* Left Column: Direct Info & Social Cards */}
           <div className="space-y-6">
-            
+
             {/* Primary Email Card */}
             <div className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Direct Email</span>
                 <button
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-600 dark:text-accent-400 hover:text-accent-700 dark:hover:text-accent-300 transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
@@ -90,15 +121,12 @@ export default function Contact() {
 
               <a
                 href={`mailto:${profile.email}`}
-                className="block text-lg font-bold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                className="block text-lg font-bold text-slate-900 dark:text-white hover:text-accent-600 dark:hover:text-accent-400 transition-colors"
               >
                 {profile.email}
               </a>
 
               <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
-                <Phone className="w-3.5 h-3.5 text-slate-400" />
-                <span>{profile.phone}</span>
-                <span className="mx-1">•</span>
                 <MapPin className="w-3.5 h-3.5 text-slate-400" />
                 <span>{profile.location}</span>
               </div>
@@ -117,7 +145,7 @@ export default function Contact() {
                     className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-colors group space-y-1.5"
                   >
                     <div className="flex items-center justify-between">
-                      <Icon className="w-4 h-4 text-slate-500 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" />
+                      <Icon className="w-4 h-4 text-slate-500 group-hover:text-accent-600 dark:group-hover:text-accent-400 transition-colors" />
                       <div className="flex items-center gap-1.5">
                         {s.isLive && (
                           <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
@@ -156,7 +184,7 @@ export default function Contact() {
                   placeholder="e.g. Alex Morgan"
                   value={formState.name}
                   onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-400 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-accent-600 dark:focus:border-accent-400 transition-colors"
                 />
               </div>
 
@@ -168,7 +196,7 @@ export default function Contact() {
                   placeholder="alex@company.com"
                   value={formState.email}
                   onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-400 transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-accent-600 dark:focus:border-accent-400 transition-colors"
                 />
               </div>
 
@@ -180,23 +208,42 @@ export default function Contact() {
                   placeholder="Tell me about your team, project, or role..."
                   value={formState.message}
                   onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-600 dark:focus:border-indigo-400 transition-colors resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-accent-600 dark:focus:border-accent-400 transition-colors resize-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-indigo-600 dark:hover:bg-indigo-500 dark:hover:text-white transition-colors cursor-pointer shadow-xs"
+                disabled={status === 'sending'}
+                className="w-full disabled:opacity-60 disabled:cursor-wait inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-accent-600 dark:hover:bg-accent-500 dark:hover:text-white transition-colors cursor-pointer shadow-xs"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>Send via Mail Client</span>
+                <span>
+                  {status === 'sending' ? 'Sending...' : canSendDirectly ? 'Send Message' : 'Send via Mail Client'}
+                </span>
               </button>
 
-              {submitted && (
-                <p className="text-[11px] text-emerald-600 dark:text-emerald-400 text-center font-medium">
-                  Opening mail client with your prefilled message...
-                </p>
-              )}
+              <div aria-live="polite">
+                {status === 'sent' && (
+                  <p className="text-[11px] text-emerald-600 dark:text-emerald-400 text-center font-medium">
+                    Thanks! Your message has been sent. I'll get back to you soon.
+                  </p>
+                )}
+                {status === 'mailto' && (
+                  <p className="text-[11px] text-emerald-600 dark:text-emerald-400 text-center font-medium">
+                    Opening mail client with your prefilled message...
+                  </p>
+                )}
+                {status === 'error' && (
+                  <p className="text-[11px] text-rose-600 dark:text-rose-400 text-center font-medium">
+                    Couldn't send right now.{' '}
+                    <button type="button" onClick={openMailClient} className="underline cursor-pointer">
+                      Use your mail app instead
+                    </button>
+                    .
+                  </p>
+                )}
+              </div>
             </form>
           </div>
 

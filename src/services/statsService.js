@@ -1,7 +1,7 @@
 // Dynamic Live Statistics Service (LeetCode & GitHub)
 // Automatically fetches live ratings, problem counts, and rankings with localStorage caching.
 
-const CACHE_KEY = 'kg_portfolio_live_stats_v2';
+const CACHE_KEY = 'kg_portfolio_live_stats_v3';
 const CACHE_TTL_MS = 1000 * 60 * 15; // 15 minutes cache validity
 
 export const DEFAULT_STATS = {
@@ -90,6 +90,8 @@ async function fetchLeetCodeSolved(username) {
           mediumSolved: data.mediumSolved || 0,
           hardSolved: data.hardSolved || 0,
           profileRanking: data.ranking || 0,
+          // { "<unix seconds at UTC midnight>": submissionCount } for the activity heatmap
+          calendar: data.submissionCalendar && typeof data.submissionCalendar === 'object' ? data.submissionCalendar : null,
           isLive: true,
         };
       }

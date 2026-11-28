@@ -8,6 +8,9 @@ import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { StatsProvider } from './context/StatsContext';
+import { Reveal } from './components/Motion';
+import CommandPalette from './components/CommandPalette';
+import BeyondCode from './components/BeyondCode';
 
 export default function App() {
   const [darkMode, setDarkMode] = useState(() => {
@@ -28,19 +31,21 @@ export default function App() {
 
   return (
     <StatsProvider>
-      <div className="min-h-screen flex flex-col font-sans bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors selection:bg-indigo-500/20 selection:text-indigo-900 dark:selection:text-indigo-200">
+      <div className="min-h-screen flex flex-col font-sans bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors selection:bg-accent-500/20 selection:text-accent-900 dark:selection:text-accent-200">
         <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
-        
+
         <main className="flex-1">
-          <Hero />
-          <About />
+          <Reveal><Hero /></Reveal>
+          <Reveal><About /></Reveal>
+          <Reveal><Experience /></Reveal>
           <Projects />
           <Skills />
-          <Experience />
-          <Contact />
+          <BeyondCode darkMode={darkMode} />
+          <Reveal><Contact /></Reveal>
         </main>
 
         <Footer />
+        <CommandPalette darkMode={darkMode} setDarkMode={setDarkMode} />
       </div>
     </StatsProvider>
   );

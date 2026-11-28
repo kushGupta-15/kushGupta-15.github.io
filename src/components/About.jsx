@@ -33,14 +33,14 @@ export default function About() {
   return (
     <section id="about" className="py-20 border-b border-slate-200 dark:border-slate-800/80 transition-colors">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        
+
         {/* Section Header */}
         <div className="space-y-2">
-          <h2 className="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">
+          <h2 className="font-mono text-xs font-semibold tracking-widest text-accent-600 dark:text-accent-400 uppercase">
             About Me
           </h2>
-          <p className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Engineering robust software with high precision.
+          <p className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
+            Hard problems, shipped.
           </p>
         </div>
 
@@ -51,7 +51,7 @@ export default function About() {
               I am an undergraduate Computer Science student at the <strong className="text-slate-900 dark:text-slate-200 font-semibold">Indian Institute of Information Technology, Una (IIIT Una)</strong> with a current CGPA of <strong className="text-slate-900 dark:text-slate-200 font-semibold">7.60</strong>.
             </p>
             <p>
-              My primary engineering focus centers on building reliable web infrastructure, type-safe RESTful APIs, real-time multiplayer networks, and state-of-the-art generative AI systems. I value clear system abstractions, well-structured schemas, test coverage, and performance profiling.
+              I mostly build full-stack web apps: type-safe APIs, real-time multiplayer features and practical AI integrations. I care about clean abstractions, solid schemas, tests, and apps that stay fast.
             </p>
             <p>
               Beyond development, I actively compete in algorithmic coding contests (Knight on LeetCode) and competitive chess as a FIDE-rated player (ID: 25129937), where I captained the university team to 2nd place in the Inter-IIIT tournament.
@@ -62,7 +62,7 @@ export default function About() {
           <div className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-4">
             <div className="space-y-3 text-xs">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-accent-600 dark:text-accent-400 shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-slate-900 dark:text-white">Current Base</div>
                   <div className="text-slate-500 dark:text-slate-400">{profile.location}</div>
@@ -70,7 +70,7 @@ export default function About() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <GraduationCap className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+                <GraduationCap className="w-4 h-4 text-accent-600 dark:text-accent-400 shrink-0 mt-0.5" />
                 <div>
                   <div className="font-semibold text-slate-900 dark:text-white">Education</div>
                   <div className="text-slate-500 dark:text-slate-400">IIIT Una • B.Tech CSE (2023–Present)</div>
@@ -78,7 +78,7 @@ export default function About() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <Award className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
+                <Award className="w-4 h-4 text-accent-600 dark:text-accent-400 shrink-0 mt-0.5" />
                 <div>
                   <div className="flex items-center gap-1.5 font-semibold text-slate-900 dark:text-white">
                     <span>Competitive Rank</span>
@@ -108,12 +108,12 @@ export default function About() {
                 className="p-5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-2 hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
               >
                 <div className="flex items-center gap-2.5 text-slate-900 dark:text-white font-semibold text-sm">
-                  <div className="w-7 h-7 rounded-md bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900/50 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                  <div className="w-7 h-7 rounded-md bg-accent-50 dark:bg-accent-950/60 border border-accent-100 dark:border-accent-900/50 flex items-center justify-center text-accent-600 dark:text-accent-400">
                     <Icon className="w-3.5 h-3.5" />
                   </div>
                   <span>{focus.title}</span>
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed pl-9.5">
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                   {focus.desc}
                 </p>
               </div>

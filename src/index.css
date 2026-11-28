@@ -17,12 +17,16 @@
     @apply bg-slate-950 text-slate-100;
   }
 
+  h1, h3 {
+    @apply font-display;
+  }
+
   ::selection {
-    @apply bg-indigo-500/20 text-indigo-900;
+    @apply bg-accent-500/20 text-accent-900;
   }
 
   .dark ::selection {
-    @apply bg-indigo-500/30 text-indigo-200;
+    @apply bg-accent-500/30 text-accent-200;
   }
 }
 

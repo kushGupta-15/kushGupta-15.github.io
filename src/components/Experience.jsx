@@ -13,10 +13,10 @@ export default function Experience() {
         
         {/* Section Header */}
         <div className="space-y-2">
-          <h2 className="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">
+          <h2 className="font-mono text-xs font-semibold tracking-widest text-accent-600 dark:text-accent-400 uppercase">
             Trajectory
           </h2>
-          <p className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+          <p className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
             Experience, Education & Milestones
           </p>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl">
@@ -28,7 +28,7 @@ export default function Experience() {
         {experience.length > 0 && (
           <div className="space-y-6">
             <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
-              <Briefcase className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              <Briefcase className="w-4 h-4 text-accent-600 dark:text-accent-400" />
               <span>Work Experience</span>
             </h3>
 
@@ -36,11 +36,11 @@ export default function Experience() {
               {experience.map((exp, idx) => (
                 <div key={idx} className="relative group">
                   {/* Timeline Node */}
-                  <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-slate-950 bg-indigo-600 dark:bg-indigo-400" />
+                  <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-slate-950 bg-accent-600 dark:bg-accent-400" />
 
                   <div className="p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-3">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
-                      <span className="font-semibold text-indigo-600 dark:text-indigo-400 text-xs sm:text-sm">
+                      <span className="font-semibold text-accent-600 dark:text-accent-400 text-xs sm:text-sm">
                         {exp.role}
                       </span>
                       <span className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-mono text-[11px]">
@@ -69,7 +69,7 @@ export default function Experience() {
 
                     <ul className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
                       {exp.highlights.map((h, i) => (
-                        <li key={i} className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                        <li key={i} className="text-sm text-slate-600 dark:text-slate-400 flex items-start gap-2">
                           <CheckCircle2 className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
                           <span>{h}</span>
                         </li>
@@ -98,7 +98,7 @@ export default function Experience() {
         {/* 2. Education Timeline */}
         <div className="space-y-6">
           <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
-            <GraduationCap className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <GraduationCap className="w-4 h-4 text-accent-600 dark:text-accent-400" />
             <span>Academic Background</span>
           </h3>
 
@@ -106,11 +106,11 @@ export default function Experience() {
             {education.map((edu, idx) => (
               <div key={idx} className="relative group">
                 {/* Timeline Node */}
-                <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-slate-950 bg-indigo-600 dark:bg-indigo-400" />
+                <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-3.5 h-3.5 rounded-full border-2 border-white dark:border-slate-950 bg-accent-600 dark:bg-accent-400" />
 
                 <div className="p-5 sm:p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs space-y-2.5">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
-                    <span className="font-semibold text-indigo-600 dark:text-indigo-400 text-xs sm:text-sm">
+                    <span className="font-semibold text-accent-600 dark:text-accent-400 text-xs sm:text-sm">
                       {edu.degree}
                     </span>
                     <span className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 font-mono text-[11px]">
@@ -129,7 +129,7 @@ export default function Experience() {
 
                   <ul className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
                     {edu.highlights.map((h, i) => (
-                      <li key={i} className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                      <li key={i} className="text-sm text-slate-600 dark:text-slate-400 flex items-start gap-2">
                         <CheckCircle2 className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
                         <span>{h}</span>
                       </li>
@@ -144,7 +144,7 @@ export default function Experience() {
         {/* 2. Technical Milestones & Honors */}
         <div className="space-y-6">
           <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
-            <Award className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <Award className="w-4 h-4 text-accent-600 dark:text-accent-400" />
             <span>Competitive Milestones & Leadership</span>
           </h3>
 
@@ -172,7 +172,7 @@ export default function Experience() {
                 >
                   <div className="space-y-2">
                     <div className="flex items-center gap-1.5">
-                      <div className="inline-flex px-2 py-0.5 rounded text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 border border-indigo-200/50 dark:border-indigo-800/50">
+                      <div className="inline-flex px-2 py-0.5 rounded text-[11px] font-semibold bg-accent-50 dark:bg-accent-950/60 text-accent-700 dark:text-accent-400 border border-accent-200/50 dark:border-accent-800/50">
                         {badge}
                       </div>
                       {isAchievementLive && (

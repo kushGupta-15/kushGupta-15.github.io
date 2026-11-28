@@ -1,22 +1,40 @@
 import React from 'react';
-import { ExternalLink, Layers, ArrowRight } from 'lucide-react';
+import { ExternalLink, ArrowRight } from 'lucide-react';
 import { GithubIcon } from './Icons';
 
 export default function ProjectCard({ project, onSelect }) {
   return (
-    <article className="group flex flex-col justify-between p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-card-hover transition-all duration-200">
-      
+    <article className="group w-full flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200">
+
+      {/* Preview (only for projects with a live site) */}
+      {project.image && (
+        <button
+          type="button"
+          onClick={() => onSelect(project)}
+          className="relative block aspect-[16/10] w-full overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 cursor-pointer"
+          aria-label={`Open ${project.title} details`}
+        >
+          <img
+            src={project.image}
+            alt={`${project.title} screenshot`}
+            loading="lazy"
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </button>
+      )}
+
+      <div className="flex flex-1 flex-col justify-between p-6">
       {/* Top Meta */}
       <div className="space-y-3">
         <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-          <span className="font-mono text-[11px] uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-accent-600 dark:text-accent-400 font-semibold">
             {project.category}
           </span>
           <span>{project.date}</span>
         </div>
 
         <div>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+          <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-400 transition-colors">
             {project.title}
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
@@ -24,7 +42,7 @@ export default function ProjectCard({ project, onSelect }) {
           </p>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
           {project.summary}
         </p>
       </div>
@@ -68,7 +86,7 @@ export default function ProjectCard({ project, onSelect }) {
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
+                className="inline-flex items-center gap-1.5 text-accent-600 dark:text-accent-400 hover:text-accent-700 dark:hover:text-accent-300 transition-colors"
                 title="View Live Demo"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -86,6 +104,7 @@ export default function ProjectCard({ project, onSelect }) {
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
+      </div>
       </div>
 
     </article>

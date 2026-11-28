@@ -1,5 +1,6 @@
 import React from 'react';
-import { Terminal, Layout, Server, Database, Sparkles, Cloud, CheckSquare } from 'lucide-react';
+import { Terminal, Layout, Server, Sparkles } from 'lucide-react';
+import { Reveal } from './Motion';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 
 export default function Skills() {
@@ -7,46 +8,28 @@ export default function Skills() {
 
   const categories = [
     {
-      title: "Programming Languages",
+      title: "Languages",
       icon: Terminal,
       items: skills.languages,
-      description: "Core languages for systems, algorithms, and application engineering.",
+      description: "Day-to-day languages, plus C++ for competitive programming.",
     },
     {
-      title: "Frontend Engineering",
+      title: "Frontend",
       icon: Layout,
       items: skills.frontend,
-      description: "Modern component-driven architectures, SSR, and reactive state stores.",
+      description: "Component-driven UIs, server rendering and client state.",
     },
     {
-      title: "Backend & Systems",
+      title: "Backend & Data",
       icon: Server,
       items: skills.backend,
-      description: "Scalable REST APIs, WebSocket engines, and edge auth pipelines.",
+      description: "APIs, WebSocket servers, and SQL and document databases.",
     },
     {
-      title: "Databases & Cloud Stores",
-      icon: Database,
-      items: skills.databases,
-      description: "Relational, document, and serverless database integrations with type-safe ORMs.",
-    },
-    {
-      title: "Applied AI & Real-Time",
+      title: "AI, Real-Time & Cloud",
       icon: Sparkles,
-      items: skills.aiRealtime,
-      description: "Gemini 3.8 Flash integrations, WebRTC peer media, and CRDT synchronization.",
-    },
-    {
-      title: "Cloud Services & DevOps",
-      icon: Cloud,
-      items: skills.integrationsCloud,
-      description: "Serverless workers, automated deployment workflows, and containerized backends.",
-    },
-    {
-      title: "Testing, CI/CD & Tooling",
-      icon: CheckSquare,
-      items: skills.testingDevops,
-      description: "Automated test runners, GitHub Actions pipelines, and developer environments.",
+      items: skills.aiCloud,
+      description: "Gemini integrations, peer-to-peer media, CRDT sync, payments and CI/CD.",
     },
   ];
 
@@ -56,25 +39,25 @@ export default function Skills() {
         
         {/* Section Header */}
         <div className="space-y-2">
-          <h2 className="text-xs font-bold tracking-widest text-indigo-600 dark:text-indigo-400 uppercase">
+          <h2 className="font-mono text-xs font-semibold tracking-widest text-accent-600 dark:text-accent-400 uppercase">
             Technical Stack
           </h2>
-          <p className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+          <p className="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">
             Skills & Competencies
           </p>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-xl">
-            Strictly grounded in production application builds, competitive algorithm practice, and verified academic coursework.
+            The tools I've actually used in shipped projects.
           </p>
         </div>
 
         {/* Structured Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {categories.map((cat, idx) => {
             const Icon = cat.icon;
             return (
+              <Reveal key={idx} delay={(idx % 2) * 80} className="flex">
               <div
-                key={idx}
-                className="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-colors flex flex-col justify-between"
+                className="w-full p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xs hover:border-slate-300 dark:hover:border-slate-700 transition-colors flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="flex items-center gap-2.5 text-slate-900 dark:text-white font-semibold text-sm">
@@ -101,6 +84,7 @@ export default function Skills() {
                   ))}
                 </div>
               </div>
+              </Reveal>
             );
           })}
         </div>
